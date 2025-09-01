@@ -35,6 +35,23 @@ class Config:
         self.slac_init_timeout = env.float(
             "SLAC_INIT_TIMEOUT", default=Timers.SLAC_INIT_TIMEOUT
         )
+        # Clamp to ISO 15118-3 TT_EVSE_SLAC_init range [20s, 50s]
+        try:
+            if self.slac_init_timeout is not None:
+                if self.slac_init_timeout < 20.0:
+                    logger.warning(
+                        "SLAC_INIT_TIMEOUT=%.3fs below spec minimum; clamping to 20s",
+                        self.slac_init_timeout,
+                    )
+                    self.slac_init_timeout = 20.0
+                elif self.slac_init_timeout > 50.0:
+                    logger.warning(
+                        "SLAC_INIT_TIMEOUT=%.3fs above spec maximum; clamping to 50s",
+                        self.slac_init_timeout,
+                    )
+                    self.slac_init_timeout = 50.0
+        except Exception:
+            pass
 
         # A max value of 1050 is imposed to this env as the EV timeout value is
         # 1200 ms as described in [V2G3-A09-31] and we dont want to trigger it

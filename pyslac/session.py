@@ -421,7 +421,7 @@ class SlacEvseSession(SlacSession):
                 # it this frame requires padding)
                 data_rcvd = await self.rcv_frame(
                     rcv_frame_size=FramesSizes.CM_START_ATTEN_CHAR_IND,
-                    timeout=Timers.SLAC_REQ_TIMEOUT,
+                    timeout=(self.config.slac_req_timeout or Timers.SLAC_REQ_TIMEOUT),
                 )
                 EthernetHeader.from_bytes(data_rcvd)
                 homeplug_frame = HomePlugHeader.from_bytes(data_rcvd)

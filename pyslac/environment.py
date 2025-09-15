@@ -15,6 +15,9 @@ logger = logging.getLogger(__name__)
 class Config:
     slac_init_timeout: Optional[int] = None
     slac_atten_results_timeout: Optional[int] = None
+    # New: allow overriding request/response timeouts for robustness
+    slac_req_timeout: Optional[float] = None
+    slac_resp_timeout: Optional[float] = None
     log_level: Optional[int] = None
 
     def load_envs(self, env_path: Optional[str] = None) -> None:
@@ -58,6 +61,17 @@ class Config:
         self.slac_atten_results_timeout = env.int(
             "ATTEN_RESULTS_TIMEOUT", default=None, validate=Range(max=1050)
         )
+
+        # Optional overrides (seconds) for request/response waits used in a few
+        # SLAC receive points. Defaults follow ISO15118-3 timers.
+        try:
+            self.slac_req_timeout = env.float("SLAC_REQ_TIMEOUT_S", default=None)
+        except Exception:
+            self.slac_req_timeout = None
+        try:
+            self.slac_resp_timeout = env.float("SLAC_RESP_TIMEOUT_S", default=None)
+        except Exception:
+            self.slac_resp_timeout = None
 
         self.log_level = env.str("LOG_LEVEL", default="INFO")
 

@@ -63,7 +63,7 @@ from pyslac.utils import cancel_task, generate_nid, get_if_hwaddr
 from pyslac.utils import half_round as hw
 from pyslac.utils import task_callback, time_now_ms
 
-logging.basicConfig(level=logging.DEBUG)
+logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("slac_session")
 
 

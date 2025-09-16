@@ -31,7 +31,7 @@ from pyslac.sockets.enums import (
 )
 from pyslac.utils import time_now_ms
 
-logging.basicConfig(level=logging.DEBUG)
+logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("async_linux_socket")
 
 

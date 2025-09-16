@@ -9,7 +9,7 @@ from math import copysign
 from sys import platform
 from typing import Coroutine, List
 
-logging.basicConfig(level=logging.DEBUG)
+logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("slac_utils")
 
 # commands

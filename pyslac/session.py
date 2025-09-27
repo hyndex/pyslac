@@ -321,9 +321,11 @@ class SlacEvseSession(SlacSession):
         # Send and the CNF of the message
         try:
             await self.send_frame(frame_to_send)
+            # Allow slac.env to override the initial wait for CNF
+            init_to = self.config.slac_init_timeout or Timers.SLAC_INIT_TIMEOUT
             data_rcvd = await self.rcv_frame(
                 rcv_frame_size=FramesSizes.CM_SET_KEY_CNF,
-                timeout=Timers.SLAC_INIT_TIMEOUT,
+                timeout=init_to,
             )
         except asyncio.TimeoutError as e:
             raise TimeoutError("SetKey Timeout raised") from e
